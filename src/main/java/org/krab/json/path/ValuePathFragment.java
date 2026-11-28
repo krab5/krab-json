@@ -33,7 +33,7 @@ final class ValuePathFragment implements PathFragment {
 	
 	public static ValuePathFragment fromString(String input) {
 		FragmentType type = FragmentType.ANY_TYPE;
-		int typebegin = input.indexOf("::");
+		int typebegin = input.lastIndexOf("::");
 		if (typebegin >= 0)
 			type = FragmentType.fromString(input.substring(typebegin + 2));
 		

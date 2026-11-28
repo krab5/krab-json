@@ -39,7 +39,7 @@ public abstract class Json {
 	/// writing by handling errors with a specific checked exception rather than
 	/// general error/runtime exceptions (NPE, typically).
 	/// 
-	/// Type checking is down based on [java.lang.Class#isAssignableFrom(Class)],
+	/// Type checking is done based on [java.lang.Class#isAssignableFrom(Class)],
 	/// and the type parameter of `targetType` sets up the concrete value for 
 	/// type parameter `T`.
 	/// 

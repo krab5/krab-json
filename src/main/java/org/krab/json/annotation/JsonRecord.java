@@ -33,9 +33,9 @@ import java.lang.annotation.Target;
 /// 
 /// A class annotated with `JsonRecord` must satisfy the following criteria:
 ///  - it must be a _record_
-///  - it must implement [Jsonifiable], and subsequently implement the [Jsonifiable#toJson]
-///    method
-///  - it must provide a public, static `fromJson` method that takes a [JsonValue]
+///  - it must implement [Jsonifiable][org.krab.json.Jsonifiable], and subsequently 
+///    implement the [toJson()][org.krab.json.Jsonifiable#toJson] method
+///  - it must provide a public, static `fromJson` method that takes a [JsonValue][org.krab.json.JsonValue]
 ///    as input and creates an instance of the record as output
 /// 
 /// Under the hood, a record annotated with `JsonRecord` will be associated with
@@ -48,7 +48,7 @@ import java.lang.annotation.Target;
 /// 
 /// The builder is perfectly usable; in addition, it defines a static `toJson(XXX)` that
 /// transforms an instance of the record to a JSON value, and a `fromJson(JsonValue)` member
-/// method, that takes as input a [JsonValue] and populate the builder's attributes
+/// method, that takes as input a [JsonValue][org.krab.json.JsonValue] and populate the builder's attributes
 /// accordingly. You can (and _should_) use these to write the `toJson/fromJson` methods
 /// of the annotated record.
 /// 

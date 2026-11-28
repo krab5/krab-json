@@ -24,8 +24,10 @@ package org.krab.json.annotation.processor.exception;
 /// @version 1.0
 public class UnsupportedTypeException extends JsonAnnotationException {
 	
+	/// Exception's serialization version number
 	private static final long serialVersionUID = -5096192024258865935L;
 
+	/// {@inheritDoc}
 	public UnsupportedTypeException(String message) {
 		super(message);
 	}

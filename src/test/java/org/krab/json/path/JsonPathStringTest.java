@@ -107,7 +107,7 @@ public class JsonPathStringTest {
 	
 	@Test
 	public void testIntegerRange() {
-		JsonPath jsonPath = JsonPath.makePath("/objects/[1]/abc/=[191-200]");
+		JsonPath jsonPath = JsonPath.makePath("/objects/[1]/abc/=[191,200]");
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
 		containsAll(result,
 				this.factory.makeValue(195));
@@ -169,7 +169,7 @@ public class JsonPathStringTest {
 	
 	@Test
 	public void testGlob4() {
-		JsonPath jsonPath = JsonPath.makePath("/abc/a*c/::decimal");
+		JsonPath jsonPath = JsonPath.makePath("/abc/a*c/::number");
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
 		containsAll(result,
 				this.factory.makeValue(27.0));
@@ -177,7 +177,7 @@ public class JsonPathStringTest {
 	
 	@Test
 	public void testGlob5() {
-		JsonPath jsonPath = JsonPath.makePath("/abc/a*c/=*::decimal");
+		JsonPath jsonPath = JsonPath.makePath("/abc/a*c/=*::number");
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
 		containsAll(result,
 				this.factory.makeValue(27.0));

@@ -31,31 +31,39 @@
 ///    + annotate records and record field to register an associated JSON
 ///      representation
 ///    + auto-detect field-to-JSON exporting and importing schemes, featuring
-///      a number of supported types: `int`, `boolean`, `double` (decimal),
-///      strings, lists and sets and array (JSON array), any compatible
-///      types
+///      a number of supported types: numbers (boxed and unboxed ints and variants, 
+/// 	 boxed and unboxed float and double, big integers and decimals), boxed
+///      and unboxed booleans, strings, lists and sets, and array (JSON array), 
+///      any compatible types, i.e. types that can be built from and exported to
+///      JSON objects
 ///    + generates builders from annotations + to and from JSON methods
 /// 
 /// ## Basics of JSON and the interfaces
+/// 
+/// The "JSON interchange format" is a standardized format. Its precise
+/// specification can be found [here](https://www.json.org/json-en.html).
 /// 
 /// A JSON value is given by the following EBNF (spaces that are not found
 /// as part of the `string` non-terminal are ignored):
 /// 
 /// ```
 /// digit = 0 | ... | 9 ;
-/// integer = digit, { digit } ;
-/// decimal = integer, ".", integer ;
+/// digit19 = 1 | ... | 9 ;
+/// exponent = "e" | "E" ;
+/// number = [ "-" ], digit19, { digit }, [ ".", { digit } ] [ exponent, [ "+" | "-" ], { digit } ] ;
 /// 
 /// boolean = "true" | "false" ;
 /// 
-/// character  = <any unicode character put " and \> ;
+/// null = "null" ;
+/// 
+/// character  = <any unicode character but " and \> ;
 /// characteresc = character | '\"' | '\\' ;
 /// string = '"', { characteresc }, '"'
 /// 
-/// value = integer
-///       | decimal
+/// value = number
 ///       | boolean
 ///       | string
+///       | null
 ///       | array
 ///       | object
 ///       ;
@@ -67,8 +75,7 @@
 /// ```
 /// 
 /// This EBNF is mirrored by the architecture of interfaces found in
-/// [org.krab.json], with the added [org.krab.json.JsonNull] value, which
-/// is associated with missing keys and invalid indices, typically.
+/// [org.krab.json].
 /// 
 /// JSON values are not to be handled directly, but only through the interfaces
 /// of the library. `JsonValue`s are created through [org.krab.json.JsonFactory],
@@ -86,7 +93,7 @@
 /// }
 /// ```
 /// 
-/// This would correspond to the following code:
+/// This would correspond to the following code using the default factory:
 /// 
 /// ```java
 /// JsonFactory factory = JsonFactory.DEFAULT_FACTORY;
@@ -108,7 +115,8 @@
 /// 
 /// 
 /// Of course, this looks tedious, so you might want to use the convenient builders,
-/// [org.krab.json.util.JsonArrayBuilder] and [org.krab.json.util.JsonObjectBuilder]:
+/// [JsonArrayBuilder][org.krab.json.util.JsonArrayBuilder] and
+/// [JsonObjectBuilder][org.krab.json.util.JsonObjectBuilder]:
 /// 
 /// ```java
 /// JsonObject employee = new JsonObjectBuilder()
@@ -142,11 +150,11 @@
 /// _streaming_ parser, in the sense that the parser takes tokens as needed, and taking
 /// a token is what causes the input to be read.
 /// 
-/// Of course, the parser is called with [JsonParser#parse()] which reads the entire
+/// Of course, the parser is called with [JsonParser.parse()][org.krab.json.io.JsonParser#parse] which reads the entire
 /// JSON source.
 /// 
-/// Parsing error are represented by [JsonParseException]. [IOException] is raised upon
-/// failing to use the reader.
+/// Parsing error are represented by [JsonParseException][org.krab.json.exception.JsonParseException].
+/// [java.io.IOException] is raised upon failing to use the reader.
 /// 
 /// **TODO**: event-based JSON parsing
 /// 
@@ -155,7 +163,7 @@
 /// Dually, we can export JSON objects into strings using a JSON "exporter"
 /// ([org.krab.json.io.JsonExporter]). The exporter takes a [java.io.Writer] as input, which
 /// is the target to which the JSON is to be exported. The `export()` method does the exporting
-/// and fails with an [IOException] when failing to use the writer (apart from that the method
+/// and fails with an [java.io.IOException] when failing to use the writer (apart from that the method
 /// should not fail).
 /// 
 /// The exporter is configurable for different newline characters, and more importantly with a
@@ -176,19 +184,15 @@
 ///  - value fragments start with an equal sign (`=`) and match as scalar JSON value (integer,
 ///    decimal, boolean or string); after the sign, it is possible to provide specific
 ///    matching:
-///    + integer values can be matched with a precise value (given as is) or with a range of
-///      the form `[<lower bound>-<upper bound>]` where both bounds are exclusively optional
-///      (in which case it can be assumed to mean "as high/low as possible"); intervals must
-///      be inhabited (lower &leq; upper)
-///    + decimal values can be matched with a precise value (given as is) or with a range of
-///      the form `[[<lower bound>-<upper bound>]]` where both bounds are exclusively optional
+///    + number values can be matched with a precise value (given as is) or with a range of
+///      the form `[<lower bound>,<upper bound>]` where both bounds are exclusively optional
 ///      (in which case it can be assumed to mean "as high/low as possible"); intervals must
 ///      be inhabited (lower &leq; upper)
 ///    + boolean values can be matched with a precise literal (`true`, `false`), written as is
 ///    + string values can be matched with either a glob in between single (`'`) or double (`"`) 
 ///      quotes, or a regular expression in between exclamation points (`!`)
 ///    + matching any value is done using `*`; in that case the fragment can filter based on 
-///      type, using `::<type>`, where `<type>` is any of `integer`, `decimal`, `boolean`,
+///      type, using `::<type>`, where `<type>` is any of `number`, `boolean`,
 ///      `string` or `*`, the latter matching any type; in practice, type can be specified for
 ///      any value, but it must be consistent with the type of the "matcher"
 ///  - array fragments allows "descending" in an array by selecting specific indices, which
@@ -207,11 +211,11 @@
 /// 
 /// valuefragment = "::", valuetype
 ///               | "=", valuematcher, [ "::", valuetype ] ;
-/// valuetype = "integer" | "decimal" | "boolean" | "string" | "*" ;
+/// valuetype = "number" | "boolean" | "string" | "*" ;
 /// valuematcher = '"', glob, '"' | "'", glob, "'" | "!", regex, "!"
-///              | integer | "[", [ integer ], "-", [ integer ], "]"
-///              | decimal | "[[", [ decimal ], "-", [ decimal ], "]]"
+///              | number | "[", [ number ], ",", [ number ], "]"
 ///              | "true" | "false"
+///              | "null"
 ///              | "*" ;
 /// 
 /// objectfragment = glob | "'", glob, "'" | '"', glob, '"' ;
@@ -232,17 +236,17 @@
 /// `this is a\\glob`.
 /// 
 /// Regular expressions or regexes are delimited with bangs (`!`). Anything between two
-/// bangs can be any Java-compatible regular expression. Inner bangs may be escaped with
-/// a backslash, i.e.: `!abc\!def!` to avoid early termination. A glob that is outside 
-/// quotations (an object key set typically) may start with a bang by escaping it as
-/// well.
+/// bangs can be any [Java-compatible regular expression][java.util.regex.pattern].
+/// Inner bangs need not be escaped, i.e.: `!abc!def!` is ok.. A glob that is outside
+/// quotations (an object key set typically) may start with a bang by escaping it as well.
 /// 
-/// Other than that, integers and decimals are parsed as usual (using a `parseXXX` 
-/// function native to Java).
+/// Other than that, path numbers are associated with big integers/decimals, and parsed
+/// using their respective constructors, based on whether the number has a fractional or
+/// exponent part or not.
 /// 
 /// <br>
 /// 
-/// The main method for "applying" a path to a set of values is [org.krab.json.JsonPath#filter(Collection)].
+/// The main method for "applying" a path to a set of values is [org.krab.json.path.JsonPath#filter(Collection)].
 /// What this method essentially does is to filter the values that matches the first
 /// fragment of the path, drop that fragment and visit the values, and do it again until
 /// no fragment (or no value) remains.
@@ -289,7 +293,7 @@
 /// identifies a record as being "jsonifiable", and [org.krab.json.annotation.JsonField]
 /// which identifies a field of the record as to be serialized and give it a JSON key.
 /// 
-/// Note that a `@JsonRecord` record must implement `org.krab.json.Jsonifiable` (and thus
+/// Note that a `@JsonRecord` record must implement [org.krab.json.Jsonifiable] (and thus
 /// implement the `toJson` method), and must define a public, static 
 /// `<record> fromJson(JsonValue)` method. Their implementation may (and probably
 /// should) be based on the equivalent methods in the generated _builder_ (see below).
@@ -318,9 +322,11 @@
 /// These annotations are handled by a registered annotation processor that will
 /// derive any information relevant to (de)jsonification. A JSON "value type" is
 /// associated with the field based on its type, according to the following rules:
-///  - primitive types `int`, `double`, `boolean` and `String` are transposed to their
-///    JSON counterparts (`JsonInteger`, `JsonDecimal`, `JsonBoolean`, and `JsonString` respectively)
-///  - boxed types are associated to their counterparts as well
+///  - primitive types `boolean` and `String` are transposed to their
+///    JSON counterparts (`JsonBoolean`, and `JsonString` respectively)
+///  - primitive integral types (`byte`, `short`, `int`, `long`), primitive decimal
+///    types (`float`, `double`) and their boxed version (`Byte`, `Short`, etc.) are
+///    transposed to `JsonNumber`, and so are [java.math.BigInteger] and [java.math.BigDecimal]
 ///  - arrays, list and sets are transposed to `JsonArray`s
 ///  - enumerations are transposed to either strings or integers, based on the `mode` argument of 
 ///    `@JsonField`
@@ -332,8 +338,8 @@
 /// 
 /// As mentioned, enumeration may be exported/imported based on either their _value_ (or "ordinal"
 /// an integer) or by _name_ (as a string). This is selected using the `mode` argument of the
-/// annotation, which takes an [EnumMode] value, either `BY_VALUE` or `BY_NAME`. By default, enums
-/// are encoded using integers (by value).
+/// annotation, which takes an [EnumMode][org.krab.json.annotation.JsonField.EnumMode] value, 
+/// either `BY_VALUE` or `BY_NAME`. By default, enums are encoded using integers (by value).
 /// 
 /// ```java
 /// public record Observer (
@@ -351,10 +357,10 @@
 /// 
 /// ```
 ///
-/// Classes may be annotated using `@JsonClass` but this is not associated to any automation.
-/// Instead, the processor only checks the presence of the `Jsonifiable` implementation and of
-/// the `fromJson` method. It is good practice to use that annotation on any jsonifiable class
-/// nonetheless.
+/// Classes may be annotated using [@JsonClass][org.krab.json.annotation.JsonClass] but this is
+/// not associated with any automation. Instead, the processor only checks the presence of the 
+/// `Jsonifiable` implementation and of the `fromJson` method. It is good practice to use that 
+/// annotation on any jsonifiable class nonetheless.
 /// 
 /// 
 /// ### The builder
@@ -391,7 +397,6 @@ module org.krab.json {
 	
 	exports org.krab.json;
 	exports org.krab.json.annotation;
-	//exports org.krab.json.annotation.processor;
 	exports org.krab.json.exception;
 	exports org.krab.json.io;
 	exports org.krab.json.util;

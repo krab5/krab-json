@@ -73,7 +73,8 @@ public class JsonPathTest {
 	public void testSimple1() {
 		JsonPath jsonPath = new JsonPath(List.of( // /yes -> 0
 				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "yes")),
-				new ValuePathFragment(new IntegerValueMatcher(Optional.empty(), Optional.empty()), FragmentType.ANY_TYPE)
+				new ValuePathFragment(new NumberValueMatcher(
+						new NumberValueMatcher.Bound(), new NumberValueMatcher.Bound()), FragmentType.ANY_TYPE)
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
 		containsAll(result,
@@ -169,7 +170,7 @@ public class JsonPathTest {
 		JsonPath jsonPath = new JsonPath(List.of( // /abc/a*c/=*::decimal
 				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abc")),
 				new ObjectPathFragment(new GlobStringValueMatcher(false, true, "a", "c")),
-				new ValuePathFragment(new AnyValueMatcher(FragmentType.ANY_TYPE), FragmentType.DECIMAL)
+				new ValuePathFragment(new AnyValueMatcher(FragmentType.ANY_TYPE), FragmentType.NUMBER)
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
 		containsAll(result,

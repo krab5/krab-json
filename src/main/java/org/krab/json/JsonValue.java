@@ -33,5 +33,6 @@ public interface JsonValue {
 	/// @throws Throwable generic exception to let the visitor fail however it wants
 	<P> void accept(JsonVisitor<P> visitor, P param) throws Throwable;
 	
+	/// {@inheritDoc}
 	@Override boolean equals(Object object);
 }

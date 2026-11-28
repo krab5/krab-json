@@ -38,23 +38,33 @@ import org.krab.json.io.JsonParser;
 /// @author krab5
 /// @version 1.0
 public interface JsonFactory {
-	/// Create a JSON value that is an integer from the given value.
-	/// 
-	/// @param value contained in the resulting [JsonInteger] object
-	/// @return the newly created JSON integer
-	JsonInteger makeValue(int value);
-	
-	/// Create a JSON value that is a decimal from the given double float value.
-	/// 
-    /// @param value contained in the resulting [JsonDecimal] object
-	/// @return the newly created JSON decimal
-	JsonDecimal makeValue(double value);
-	
 	/// Create a JSON value that is a boolean from the given value.
 	/// 
-	/// @param value contained in the resulting [JsonBoolean] object
+	/// @param value value contained in the resulting [JsonBoolean] object
 	/// @return the newly created JSON boolean
 	JsonBoolean makeValue(boolean value);
+	
+	/// Create a JSON value that is a number from the given parameter.
+	/// 
+	/// @param value value contained in the resulting [JsonNumber] object
+	/// @return the newly created JSON number
+	JsonNumber makeValue(Number value);
+	
+	/// Create a JSON value that is a number from the given parameter.
+	/// The value is specified as an integer; this is mostly a convenience
+	/// function.
+	/// 
+	/// @param value value contained in the resulting [JsonNumber] object
+	/// @return the newly created JSON number
+	JsonNumber makeValue(int value);
+	
+	/// Create a JSON value that is a number from the given parameter.
+	/// The value is specified as a double; this is mostly a convenience
+	/// function.
+	/// 
+	/// @param value value contained in the resulting [JsonNumber] object
+	/// @return the newly created JSON number
+	JsonNumber makeValue(double value);
 	
 	/// Create a JSON value that is a String from the given value.
 	/// 
@@ -63,10 +73,13 @@ public interface JsonFactory {
 	JsonString makeValue(String value);
 	
 	
-	/// Create the `NULL` value. This special type is mostly used when handling
+	/// Create the `null` value. This special type is mostly used when handling
 	/// [JsonObject]s, to encode that a key is not associated with any value, and
 	/// [JsonArray]s, to encode that a requested index if out of bound.
 	/// This essentially allows the implementation to be `null`-free.
+	/// 
+	/// Note that `null` is also a valid JSON literal that can be encountered
+	/// when parsing JSON; this type also encodes that.
 	/// 
 	/// @return the JSON null value
 	JsonValue makeNull();
@@ -117,18 +130,23 @@ public interface JsonFactory {
 	/// Parsers are created for a specific input (provided in the form of a 
 	/// [java.io.Reader]), and are associated with a source name, for error 
 	/// reporting purposes. Parser creation is safe in general; the parsing
-	/// operation (performed through the [JsonParser#parse()] method) is the
+	/// operation (performed through the [JsonParse.Parse()][org.krab.json.io.JsonParser#parse()] method) is the
 	/// one who raises exceptions when the parsing is failing.
 	/// 
+	/// There are two types of parsing: _streaming_, where tokens are lexed and
+	/// fed to the parser "as needed", and _bulk_, which parses everything in
+	/// one go, allowing resources to be freed earlier.
+	/// 
 	/// **Note:** the default parser implementation requires the reader be capable
-	/// of performing [java.io.Reader#mark(int)] and [java.io.Reader#reset()]. Failure to
+	/// of performing [mark(int)][java.io.Reader#mark(int)] and [reset()][java.io.Reader#reset()]. Failure to
 	/// provide this operation will result in an unchecked exception being thrown.
 	/// 
 	/// @param source name of the source for the parser (file name, `stdin`, etc.)
 	///               for error reporting purposes
 	/// @param reader input to the parser in the form of a reader
+	/// @param type parsing type (bulk or streaming)
 	/// @return the newly created parser
-	JsonParser createParser(String source, Reader reader);
+	JsonParser createParser(String source, Reader reader, JsonParser.Type type);
 	
 	
 	/// A default_implementation for a factory, which handles the creation of

@@ -85,7 +85,13 @@ public class FileBuilder {
 		return this;
 	}
 	
-	/// Add an import to the file. 
+	/// Add an import to the file. Any new import is first checked against
+	/// the list of imports already present in the file, to avoid repeated
+	/// entries. This is especially convenient when calculating the imports
+	/// associated with each required class, which may be added multiple
+	/// times.
+	/// 
+	/// Imports are sorted lexicographically before being added to the file. 
 	/// 
 	/// @param imprt the import to be added
 	/// @return this builder

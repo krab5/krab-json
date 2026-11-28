@@ -6,10 +6,7 @@ public abstract class AbstractJsonVisitor<P> implements JsonVisitor<P> {
 	public void visitValue(P param, String value) {}
 
 	@Override
-	public void visitValue(P param, int value) {}
-
-	@Override
-	public void visitValue(P param, double value) {}
+	public void visitValue(P param, Number value) {}
 
 	@Override
 	public void visitValue(P param, boolean value) {}

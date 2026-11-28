@@ -82,7 +82,8 @@ public interface JsonObject extends JsonValue {
 	/// condition; obviously this excludes `add`-ing a key that is already there.
 	/// 
 	/// Clients of this methods should not assume that the value added to the
-	/// object will always be the one obtained with [JsonObject#get(String)].
+	/// object will always physically be the one obtained with [JsonObject#get(String)].
+	/// It will, however, be semantically identical (i.e., `equals`).
 	/// 
 	/// @param key key to be added (should not be `null`)
 	/// @param value value mapped to the key (should not be `null`)

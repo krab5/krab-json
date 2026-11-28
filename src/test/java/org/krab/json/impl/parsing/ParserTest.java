@@ -16,7 +16,7 @@ public class ParserTest {
 	private static JsonFactory factory = new JsonFactoryImpl();
 	
 	static Parser makeParser(String input) {
-		return new Parser(factory, new StringReader(input));
+		return new Parser(factory, new StreamingLexer(new StringReader(input)));
 	}
 
 	@Test

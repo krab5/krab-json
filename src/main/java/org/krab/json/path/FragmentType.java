@@ -1,20 +1,16 @@
 package org.krab.json.path;
 
-import org.krab.json.JsonBoolean;
-import org.krab.json.JsonDecimal;
-import org.krab.json.JsonInteger;
-import org.krab.json.JsonString;
-import org.krab.json.JsonValue;
+import org.krab.json.*;
 
 enum FragmentType {
-	ANY_TYPE, INTEGER, BOOLEAN, DECIMAL, STRING;
+	ANY_TYPE, NUMBER, BOOLEAN, STRING, NULL;
 	
 	public boolean checkType(JsonValue value) {
 		return (this == ANY_TYPE)
-			|| (this == INTEGER && value instanceof JsonInteger)
+			|| (this == NUMBER && value instanceof JsonNumber)
 			|| (this == BOOLEAN && value instanceof JsonBoolean)
-			|| (this == DECIMAL && value instanceof JsonDecimal)
-			|| (this == STRING && value instanceof JsonString);
+			|| (this == STRING && value instanceof JsonString)
+			|| (this == NULL && value instanceof JsonNull);
 	}
 	
 	@Override
@@ -25,9 +21,9 @@ enum FragmentType {
 	public static FragmentType fromString(String input) {
 		return switch (input) {
 			case "string": yield STRING;
-			case "integer": yield INTEGER;
-			case "decimal": yield DECIMAL;
+			case "number": yield NUMBER;
 			case "boolean": yield BOOLEAN;
+			case "null": yield NULL;
 			case "*": yield ANY_TYPE;
 			default: throw new IllegalArgumentException("unrecognized type " + input);
 		};

@@ -12,10 +12,10 @@ final class AnyValueMatcher implements ValueMatcher {
 	@Override
 	public boolean matches(JsonValue value) {
 		return switch (this.expectedType) {
-			case INTEGER: yield (value instanceof JsonInteger);
-			case DECIMAL: yield (value instanceof JsonDecimal);
+			case NUMBER: yield (value instanceof JsonNumber);
 			case BOOLEAN: yield (value instanceof JsonBoolean);
 			case STRING: yield (value instanceof JsonString);
+			case NULL: yield (value instanceof JsonNull);
 			case ANY_TYPE: yield true;
 		};
 	}

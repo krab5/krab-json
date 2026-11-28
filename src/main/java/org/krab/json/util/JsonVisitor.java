@@ -2,8 +2,7 @@ package org.krab.json.util;
 
 public interface JsonVisitor<P> {
 	void visitValue(P param, String value) throws Throwable;
-	void visitValue(P param, int value) throws Throwable;
-	void visitValue(P param, double value) throws Throwable;
+	void visitValue(P param, Number value) throws Throwable;
 	void visitValue(P param, boolean value) throws Throwable;
 	
 	void visitKey(P param, String key) throws Throwable;

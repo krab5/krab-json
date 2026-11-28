@@ -22,6 +22,9 @@ package org.krab.json;
 /// allows the library to have a finer control over the instances of its
 /// interfaces (and avoid Java `null` values and subsequent NPEs).
 /// 
+/// The value `null` is a valid JSON literal, that may appear in a
+/// "real life" JSON value. This class also represents that specific case.
+/// 
 /// @author krab5
 /// @version 1.0
 public interface JsonNull extends JsonValue {}

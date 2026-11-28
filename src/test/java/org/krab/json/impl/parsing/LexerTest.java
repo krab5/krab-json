@@ -24,7 +24,7 @@ public class LexerTest {
 	}
 	
 	static Token tkn(int val) {
-		return new Token(0, 0, val);
+		return new Token(0, 0, Integer.valueOf(val));
 	}
 	
 	static Token tkn(boolean val) {
@@ -32,7 +32,7 @@ public class LexerTest {
 	}
 	
 	static Token tkn(double val) {
-		return new Token(0, 0, val);
+		return new Token(0, 0, Double.valueOf(val));
 	}
 	
 	static void assertSameTokens(TokenList expected, TokenList actual) {
@@ -241,8 +241,6 @@ public class LexerTest {
 	
 	@Test
 	public void testLexingBase3() throws IOException, JsonParseException {
-		// /!\ no white space!!
-		System.out.println("testLexingBase3");
 		Reader rdr = stringToReader("""
 				[{"abc":"def","ghi":4},16,{"1":1}]
 				""");

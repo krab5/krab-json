@@ -20,7 +20,7 @@ package org.krab.json;
 /// Interface specifying a JSON array value. JSON arrays contain a sequence
 /// of JSON values (they are heterogeneous, in the sense that they may contain
 /// any type of value). Arrays are indeed ordered, making them akin to 
-/// [java.util.List]-type collections.
+/// [List][java.util.List]-type collections.
 /// 
 /// In term of syntax, JSON arrays are delimited with brackets, and values are
 /// separated with commas: `["this", "is", "an", "array"]`.
@@ -30,7 +30,7 @@ package org.krab.json;
 /// 
 /// Implementations of this interface are assumed to abide by the following rules
 /// of consistency: 
-///  - faithfulness: _when I add an element `x` to an array `a` of size `n`, then
+///  - faithfulness: _when an element `x` is added to an array `a` of size `n`, then
 ///    `a.get(n).equals(x)`_
 ///  - presence: _for array `a`, if `i` is between `0` and `a.getSize() - 1` included,
 ///    then necessarily `a.get(i)` is not [JsonNull]_

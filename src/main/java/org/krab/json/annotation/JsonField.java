@@ -29,8 +29,10 @@ import java.lang.annotation.Target;
 /// by a key that will be used during JSON (de)serialization. The type of the field is
 /// used to determine how to handle the input/output [JsonValue] associated with said
 /// key:
-///  - `int`, `double`, `boolean` and their boxed versions are turned into the corresponding
-///    `JsonXXX` type and are (de)serialized accordingly (by `XXX.parseXXX`, probably)
+///  - integral types (`byte`, `short`, `int`, `long`), decimal types (`float`, `double`)
+///    and their boxed versions are turned into the corresponding `JsonXXX` type and are 
+///    (de)serialized accordingly (by `XXX.parseXXX`, probably); this is also the case for
+///    [BigInteger][java.math.BigInteger] and [BigDecimal][java.math.BigDecimal]
 ///  - `String` is turned into [JsonString] and is input and output as is
 ///  - a list, set or array of optional, list/set, arrays or jsonifiable type is turned into a
 ///    [JsonArray], where values are (de)serialized using the method associated with the
@@ -43,7 +45,7 @@ import java.lang.annotation.Target;
 ///    [Jsonifiable#toJson] or input in `fromJson` to obtain an instance of the field
 /// 
 /// For enumerations, the annotation processor supports parsing/output of literals either
-/// by value (ordinal, an integer) or by name (a string). The output is by value by default,
+/// by value (ordinal, a number) or by name (a string). The output is by value by default,
 /// and is meaningless (and unused) for non-enum fields.
 /// 
 /// Example:
