@@ -72,7 +72,7 @@ public class JsonPathTest {
 	@Test
 	public void testSimple1() {
 		JsonPath jsonPath = new JsonPath(List.of( // /yes -> 0
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "yes")),
+				new ObjectPathFragment(new GlobStringValueMatcher("yes")),
 				new ValuePathFragment(new NumberValueMatcher(
 						new NumberValueMatcher.Bound(), new NumberValueMatcher.Bound()), FragmentType.ANY_TYPE)
 			));
@@ -84,7 +84,7 @@ public class JsonPathTest {
 	@Test
 	public void testSimple2() {
 		JsonPath jsonPath = new JsonPath(List.of( // /no -> true
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "no")),
+				new ObjectPathFragment(new GlobStringValueMatcher("no")),
 				new ValuePathFragment(new BooleanValueMatcher(true), FragmentType.BOOLEAN)
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
@@ -95,9 +95,9 @@ public class JsonPathTest {
 	@Test
 	public void testSimplePath1() {
 		JsonPath jsonPath = new JsonPath(List.of( // /abc/abcde/abc -> "def"
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abc")),
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abcde")),
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abc"))
+				new ObjectPathFragment(new GlobStringValueMatcher("abc")),
+				new ObjectPathFragment(new GlobStringValueMatcher("abcde")),
+				new ObjectPathFragment(new GlobStringValueMatcher("abc"))
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
 		containsAll(result,
@@ -107,9 +107,9 @@ public class JsonPathTest {
 	@Test
 	public void testSimplePathArray() {
 		JsonPath jsonPath = new JsonPath(List.of( // /objects/[1]/abc -> 195
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "objects")),
+				new ObjectPathFragment(new GlobStringValueMatcher("objects")),
 				new ArrayPathFragment(Optional.of(new ArrayIndices(new ArrayIndices.Range(1, 1)))),
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abc"))
+				new ObjectPathFragment(new GlobStringValueMatcher("abc"))
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
 		containsAll(result,
@@ -119,9 +119,9 @@ public class JsonPathTest {
 	@Test
 	public void testArrayRange() {
 		JsonPath jsonPath = new JsonPath(List.of( // /objects/[*]/abc -> 2, 196
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "objects")),
+				new ObjectPathFragment(new GlobStringValueMatcher("objects")),
 				new ArrayPathFragment(Optional.empty()),
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "def"))
+				new ObjectPathFragment(new GlobStringValueMatcher("def"))
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
 		containsAll(result,
@@ -132,8 +132,8 @@ public class JsonPathTest {
 	@Test
 	public void testGlob1() {
 		JsonPath jsonPath = new JsonPath(List.of( // /abc/abc*/=false
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abc")),
-				new ObjectPathFragment(new GlobStringValueMatcher(false, true, "abc")),
+				new ObjectPathFragment(new GlobStringValueMatcher("abc")),
+				new ObjectPathFragment(new GlobStringValueMatcher("abc", "")),
 				new ValuePathFragment(new BooleanValueMatcher(false), FragmentType.ANY_TYPE)
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
@@ -144,8 +144,8 @@ public class JsonPathTest {
 	@Test
 	public void testGlob2() {
 		JsonPath jsonPath = new JsonPath(List.of( // /abc/abc*/=false
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abc")),
-				new ObjectPathFragment(new GlobStringValueMatcher(false, true, "abc")),
+				new ObjectPathFragment(new GlobStringValueMatcher("abc")),
+				new ObjectPathFragment(new GlobStringValueMatcher("abc", "")),
 				new ValuePathFragment(new BooleanValueMatcher(false), FragmentType.ANY_TYPE)
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
@@ -156,10 +156,11 @@ public class JsonPathTest {
 	@Test
 	public void testGlob3() {
 		JsonPath jsonPath = new JsonPath(List.of( // /abc/a*c
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abc")),
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "a", "c"))
+				new ObjectPathFragment(new GlobStringValueMatcher("abc")),
+				new ObjectPathFragment(new GlobStringValueMatcher("a", "c"))
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
+		System.out.println(result.toString());
 		containsAll(result,
 				this.factory.makeValue(false),
 				this.factory.makeValue(27.0));
@@ -168,8 +169,8 @@ public class JsonPathTest {
 	@Test
 	public void testGlob4() {
 		JsonPath jsonPath = new JsonPath(List.of( // /abc/a*c/=*::decimal
-				new ObjectPathFragment(new GlobStringValueMatcher(false, false, "abc")),
-				new ObjectPathFragment(new GlobStringValueMatcher(false, true, "a", "c")),
+				new ObjectPathFragment(new GlobStringValueMatcher("abc")),
+				new ObjectPathFragment(new GlobStringValueMatcher("a", "c")),
 				new ValuePathFragment(new AnyValueMatcher(FragmentType.ANY_TYPE), FragmentType.NUMBER)
 			));
 		Collection<? extends JsonValue> result = jsonPath.filter(this.object);
