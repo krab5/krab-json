@@ -31,6 +31,9 @@ import org.krab.json.JsonValue;
 sealed abstract class StringValueMatcher implements ValueMatcher
 		permits AnyStringValueMatcher, GlobStringValueMatcher, RegexStringValueMatcher {
 	
+	/// Default constructor.
+	public StringValueMatcher() {}
+	
 	/// Matches the given string.
 	/// 
 	/// @param input input to check

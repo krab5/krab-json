@@ -66,7 +66,6 @@ import org.krab.json.annotation.processor.impl.FieldType;
 /// A more "in-depth" view at the processor's behavior is provided in this
 /// package's documentation.
 /// 
-/// @see org.krab.json.annotation.processor
 /// @see org.krab.json.annotation.JsonRecord
 /// @see org.krab.json.annotation.JsonClass
 /// @see org.krab.json.annotation.JsonField
@@ -79,6 +78,9 @@ import org.krab.json.annotation.processor.impl.FieldType;
 })
 @SupportedSourceVersion(SourceVersion.RELEASE_17)
 public class JsonAnnotationProcessor extends AbstractProcessor {
+	
+	/// Default constructor.
+	public JsonAnnotationProcessor() {}
 
 	/// Process the three annotations supported by this processor ([JsonRecord][org.krab.json.annotation.JsonRecord], 
 	/// [JsonClass][org.krab.json.annotation.JsonClass] and [JsonField][org.krab.json.annotation.JsonField]).
@@ -237,6 +239,7 @@ public class JsonAnnotationProcessor extends AbstractProcessor {
 	/// @param rawElement the annotated record
 	/// @return true iff no error occurred during processing (errors are reported
 	///         using the processing environment's messager)
+	/// @throws IOException thrown when handling the output file
 	private boolean processRecord(Element rawElement)
 			throws IOException {
 		boolean isOk = true;

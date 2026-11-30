@@ -129,7 +129,7 @@ public final class EnumType extends FieldType {
 	
 	/// Attempt to create an instance of this class from the given type and mode.
 	/// Failure to make the enum type leads to an [Optional.empty()][java.util.Optional#empty()]
-	/// being returned, while success results in an [Optional.of()][java.util.Optional#of()] of
+	/// being returned, while success results in an [Optional.of()][java.util.Optional#of] of
 	/// the created instance.
 	/// 
 	/// @param env the processing environment the field is being processed in

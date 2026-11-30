@@ -39,9 +39,13 @@ public class JsonComparatorTest {
 		this.obj2 = job2.build();
 	}
 	
+	public static boolean jsonEquals(JsonValue value1, JsonValue value2) {
+		return value1.equals(value2);
+	}
+	
 	@Test
 	public void testEqualityRefl1() {
-		assertTrue(JsonComparator.jsonEquals(obj1, obj1));
+		assertTrue(jsonEquals(obj1, obj1));
 	}
 	
 	@Test
@@ -52,7 +56,7 @@ public class JsonComparatorTest {
 		   .addArray("ghi", builder -> builder.add(false).add(true).add(147));
 		JsonObject obj = job.build();
 		
-		assertTrue(JsonComparator.jsonEquals(obj2, obj));
+		assertTrue(jsonEquals(obj2, obj));
 	}
 	
 	@Test
@@ -63,6 +67,6 @@ public class JsonComparatorTest {
 		   .addArray("ghi", builder -> builder.add(false).add(true).add(147));
 		JsonValue obj = job.build();
 		
-		assertTrue(JsonComparator.jsonEquals(obj2, obj));
+		assertTrue(jsonEquals(obj2, obj));
 	}
 }

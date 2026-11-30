@@ -236,7 +236,7 @@
 /// `this is a\\glob`.
 /// 
 /// Regular expressions or regexes are delimited with bangs (`!`). Anything between two
-/// bangs can be any [Java-compatible regular expression][java.util.regex.pattern].
+/// bangs can be any [Java-compatible regular expression][java.util.regex.Pattern].
 /// Inner bangs need not be escaped, i.e.: `!abc!def!` is ok.. A glob that is outside
 /// quotations (an object key set typically) may start with a bang by escaping it as well.
 /// 
@@ -388,7 +388,7 @@
 /// @version 1.0.0
 /// @see org.krab.json
 /// @see org.krab.json.annotation
-/// @see org.krab.json.path
+/// @see org.krab.json.path.JsonPath
 /// @provides javax.annotation.processing.Processor annotation processor associated with
 ///   the annotations provided in [org.krab.json.annotation].
 /// 

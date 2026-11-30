@@ -94,6 +94,7 @@ public class SignatureBuilder {
 	/// Set the method's reach (`package` by default).
 	/// 
 	/// @param r method reach
+	/// @return this builder
 	public SignatureBuilder setReach(Reach r) {
 		this.reach = r;
 		return this;

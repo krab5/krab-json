@@ -147,6 +147,7 @@ public class TypeBuilder {
 	
 	/// Set this type's nature (class by default).
 	/// 
+	/// @param type the type's nature
 	/// @return this builder
 	public TypeBuilder setType(Type type) {
 		this.type = type;
@@ -155,6 +156,7 @@ public class TypeBuilder {
 	
 	/// Set this type's name.
 	/// 
+	/// @param name this type's name
 	/// @return this builder
 	public TypeBuilder setName(String name) {
 		this.name = name;

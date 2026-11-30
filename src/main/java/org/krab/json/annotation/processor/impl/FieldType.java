@@ -137,6 +137,8 @@ public sealed abstract class FieldType permits ScalarType, JsonifiableType, Cont
 	/// @param type the Java type to be processed
 	/// @param mode the enum mode to use in case an enumeration is encountered
 	///             down the line
+	/// @return the field type obtained by inspecting the input type, or [Optional.empty][java.util.Optional#empty]
+	///         if no type could be created
 	public static Optional<FieldType> getFieldType(ProcessingEnvironment env, TypeMirror type, JsonField.EnumMode mode) {
 		return Optional.<FieldType>empty()
 				.or(() -> ArrayType.tryMaking(env, type, mode))
@@ -212,7 +214,7 @@ public sealed abstract class FieldType permits ScalarType, JsonifiableType, Cont
 	}
 	
 	/// Utility function for testing that two types are equals, one of which being
-	/// provided as a [TypeMirror][java.lang.model.type.TypeMirror] instance (typically
+	/// provided as a [TypeMirror][javax.lang.model.type.TypeMirror] instance (typically
 	/// coming from the annotation processor) and the other as a [Class][java.lang.Class]
 	/// object.
 	/// 

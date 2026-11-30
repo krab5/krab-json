@@ -41,6 +41,7 @@ public final class JsonifiableType extends FieldType {
 	/// Construct an instance based on the (presumably) jsonifiable
 	/// type.
 	/// 
+	/// @param env processing environment for the field
 	/// @param type Java type of the field
 	public JsonifiableType(ProcessingEnvironment env, TypeMirror type) {
 		super(env, type);
@@ -89,6 +90,8 @@ public final class JsonifiableType extends FieldType {
 	/// 
 	/// @param env processing environment in which the field is being processed
 	/// @param type type to make an instance out of
+	/// @return the resulting field type instance, if the processing was successful (or 
+	///         [Optional.empty][java.util.Optional#empty] otherwise)
 	public static Optional<? extends FieldType> tryMaking(ProcessingEnvironment env, TypeMirror type) {
 		if (FieldType.doesImplement(env, type, Jsonifiable.class)) {
 			return Optional.of(new JsonifiableType(env, type));

@@ -29,6 +29,7 @@ import org.krab.json.exception.JsonSchemaException;
 /// @author krab5
 /// @version 1.0
 public abstract class Json {
+	/// Default constructor (do not use).
 	private Json() {}
 	
 	/// Safely casts a [JsonValue] object into a given type, expressed as a
@@ -51,6 +52,7 @@ public abstract class Json {
 	///            of [JsonValue]
 	/// @param value value to be cast
 	/// @param targetType type the value must be cast to, as a Class object
+	/// @return `value`, type-cast as the given type
 	/// @throws JsonSchemaException if the value cannot be cast to `T`
 	@SuppressWarnings("unchecked") // object-level instanceof in if condition
 	public static <T extends JsonValue> T valueAs(JsonValue value, Class<? extends T> targetType)

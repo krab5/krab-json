@@ -23,7 +23,7 @@
 /// the lens of JSON. All of this should NOT be used by the user directly,
 /// and only makes sense in the context of annotation processing.
 /// 
-/// @see org.krab.json.annotation.processor
+/// @see org.krab.json.annotation.processor.JsonAnnotationProcessor
 /// @author krab5
 /// @version 1.0
 package org.krab.json.annotation.processor.impl;

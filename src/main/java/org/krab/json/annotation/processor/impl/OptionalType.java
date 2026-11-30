@@ -41,19 +41,12 @@ import org.krab.json.annotation.processor.builder.MethodBuilder;
 public final class OptionalType extends ContainerType {
 	/// Create an instance based on the optional's inner type;
 	/// 
-	/// @param type type inside the optional
+	/// @param env the environment of the field being processed
+	/// @param type the full Java type for this field type
+	/// @param fieldType type inside the optional
 	public OptionalType(ProcessingEnvironment env, TypeMirror type, FieldType fieldType) {
 		super(env, type, fieldType);
 	}
-	
-	/// {@inheritDoc}
-	/*@Override
-	public String asJavaCode() {
-		if (this.getInnerType() instanceof ScalarType)
-			return "Optional<" + ((ScalarType) this.getInnerType()).boxedType() + ">";
-		else
-			return "Optional<" + this.getInnerType().asJavaCode() + ">";
-	}*/
 
 	/// {@inheritDoc}
 	/// 
@@ -95,7 +88,18 @@ public final class OptionalType extends ContainerType {
 	}
 	
 	
-	public static Optional<? extends FieldType> tryMaking(ProcessingEnvironment env, TypeMirror type, JsonField.EnumMode mode) {
+	/// Attempt to create an `OptionalType` instance from the given Java type.
+	/// This will work only if the type is an optional, and if its inner type can be
+	/// successfully turned into a field type.
+	/// 
+	/// If the type cannot be turned into a field type, return [Optional.empty][java.util.Optional#empty].
+	/// 
+	/// @param env processing environment for the field being processed
+	/// @param type Java type to inspect
+	/// @param mode enum mode to be transmitted down the line
+	/// @return the resulting `OptionalType` instance if the processing was a success
+	public static Optional<? extends FieldType> tryMaking(ProcessingEnvironment env, TypeMirror type, 
+			JsonField.EnumMode mode) {
 		if (type.getKind() == TypeKind.DECLARED) {
 			DeclaredType decType = (DeclaredType) type;
 			

@@ -50,7 +50,7 @@ public final class ArrayType extends ContainerType {
 	/// 
 	/// As for [collections][CollectionType], retrieving an instance
 	/// from a JSON value means treating this value as an array and
-	/// iterating over it ([JsonArray]s are [Iterable]), then let the
+	/// iterating over it ([JsonArray][org.krab.json.JsonArray]s are [Iterable]), then let the
 	/// inner type handle retrieving the values.
 	@Override
 	public void addFromJsonInstructions(MethodBuilder builder, int level, String source,
@@ -109,7 +109,9 @@ public final class ArrayType extends ContainerType {
 	/// @param type the type to process
 	/// @param mode enumeration mode to be used possibly down the line with the inner
 	///             type
-	public static Optional<? extends FieldType> tryMaking(ProcessingEnvironment env, TypeMirror type, JsonField.EnumMode mode) {
+	/// @return the array type if it is adequate for the given type
+	public static Optional<? extends FieldType> tryMaking(ProcessingEnvironment env, TypeMirror type,
+			JsonField.EnumMode mode) {
 		if (type.getKind() == TypeKind.ARRAY) {
 			return FieldType.getFieldType(env, ((javax.lang.model.type.ArrayType) type).getComponentType(), mode)
 				.map(ft -> new ArrayType(env, type, ft));

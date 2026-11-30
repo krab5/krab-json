@@ -112,14 +112,14 @@ public abstract class Commons {
 	/// Take a list of lines and format it as a JavaDoc comment (delimited with
 	/// `/**` and `* /`, and with each line starting with `*`) to output it to
 	/// the given writer and at the given indent level. The input lines are
-	/// assumed to be already [wrappified][#wrappify()], although this will not
+	/// assumed to be already [wrappified][#wrappify], although this will not
 	/// really pose any problem. The lines must be exempt of closing comment
 	/// sequence, however.
 	/// 
 	/// @param indent level of indent to apply to each produced line of JavaDoc
 	/// @param writer the writer to output the JavaDoc to
 	/// @param javadoc the JavaDoc, as a list of strings
-	/// @throws IOException potentially thrown by [Writer#append()]
+	/// @throws IOException potentially thrown by [Writer.append][java.io.Writer#append]
 	public static void outputJavadoc(int indent, Writer writer, List<String> javadoc) throws IOException {
 		if (!javadoc.isEmpty()) {
 			writer.append(Commons.indent(indent))

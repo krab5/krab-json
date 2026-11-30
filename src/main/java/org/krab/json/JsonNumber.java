@@ -77,6 +77,12 @@ public interface JsonNumber extends JsonValue {
 			return false;
 	}
 	
+	/// Test equality between numbers, with the the first number a big
+	/// integer.
+	/// 
+	/// @param a first number, a big integer
+	/// @param b second number
+	/// @return true iff a and b are semantically equal
 	private static boolean bigintEquals(BigInteger a, Number b) {
 		if (b instanceof BigInteger bigint)
 			return a.equals(bigint);
@@ -89,6 +95,12 @@ public interface JsonNumber extends JsonValue {
 			return false;
 	}
 	
+	/// Test equality between numbers, with the the first number a big
+	/// decimal.
+	/// 
+	/// @param a first number, a big decimal
+	/// @param b second number
+	/// @return true iff a and b are semantically equal
 	private static boolean bigdecEquals(BigDecimal a, Number b) {
 		if (b instanceof BigDecimal bigdec)
 			return a.equals(bigdec);

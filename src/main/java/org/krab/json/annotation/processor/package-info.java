@@ -22,13 +22,14 @@
 /// See these annotations' documentation for more info on how the processor
 /// works in the large.
 /// 
-/// In term of implementation, the processor only scans for [JsonRecord] and [JsonClass]
-/// annotations; [JsonField]s are retrieved per record and used to constitute the builder.
-/// [JsonClass]es are not associated with a builder but they are "sanity-checked" to
+/// In term of implementation, the processor only scans for [JsonRecord][org.krab.json.annotation.JsonRecord]
+/// and [JsonClass][org.krab.json.annotation.JsonClass]
+/// annotations; [JsonField][org.krab.json.annotation.JsonField]s are retrieved per record and used to constitute the builder.
+/// [JsonClass][org.krab.json.annotation.JsonClass]es are not associated with a builder but they are "sanity-checked" to
 /// ensures full compatibility with the lib's architecture.
 /// 
 /// Upon detecting a record annotated with [JsonRecord][org.krab.json.annotation.JsonRecord], the annotation processor checks
-/// that the type implements [Jsonifying][org.krab.json.Jsonifying] and that it contains a static `fromJson` method
+/// that the type implements [Jsonifiable][org.krab.json.Jsonifiable] and that it contains a static `fromJson` method
 /// that creates a record from a [JsonValue][org.krab.json.JsonValue]. Then, it gathers the fields and creates a
 /// builder class for the record (named `XXXBuilder` for record `XXX`), in the same
 /// package as the source record. The builder
@@ -36,8 +37,8 @@
 /// record based on the attribute set by the builder's client. The builder also defines a
 /// `toJson` static method for transforming an instance of the record into a `JsonValue`,
 /// and a member `fromJson` method that populates the builder's fields using the content
-/// of a [JsonValue][org.krab.json.JsonValue]. The `fromJson` method may throw a [JsonSchemaException] to identify
-/// incorrect JSON "schema".
+/// of a [JsonValue][org.krab.json.JsonValue]. The `fromJson` method may throw a 
+/// [JsonSchemaException][org.krab.json.exception.JsonSchemaException] to identify incorrect JSON "schema".
 /// 
 /// The way the record is exported to and imported from JSON is determined by the [JsonField][org.krab.json.annotation.JsonField]
 /// annotation's value.

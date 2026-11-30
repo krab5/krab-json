@@ -91,7 +91,7 @@ class ArrayIndices implements Iterable<Integer> {
 		/// commutative and reflexive.
 		/// 
 		/// @param other the range to test
-		/// @param true iff other and this overlap
+		/// @return true iff other and this overlap
 		public boolean intersects(Range other) {
 			return this.isIn(other.lower) || this.isIn(other.upper);
 		}
@@ -161,6 +161,7 @@ class ArrayIndices implements Iterable<Integer> {
 		/// and `l` < `u`. Under these conditions, the resulting range is inhabited.
 		/// 
 		/// @param input the input string
+		/// @return the range presumably represented by the input string
 		/// @throws IllegalArgumentException thrown if the values do not respect positiveness and
 		///           inhabitation or if the numbers are ill-formed
 		public static Range fromString(String input) {
@@ -240,6 +241,12 @@ class ArrayIndices implements Iterable<Integer> {
 		return String.join(", ", this.parts.stream().map(Range::toString).toList());
 	}
 	
+	
+	/// "Normalize" the list of indices making up this object. Ranges are
+	/// sorted based on their lower bound, and overlapping ranges are merged
+	/// (union'd). The goal here is that when we iterate on the range, we have
+	///   - no duplicate of an index
+	///   - indices getting yielded in increasing order
 	private void normalize() {
 		this.parts.sort(Range::compareTo);
 		int i = 0;

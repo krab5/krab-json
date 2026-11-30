@@ -27,7 +27,7 @@
 /// "interrupts" the flow by providing a "continuation", here, a lambda
 /// that defines a builder to be inserted in the main tree. This allows
 /// for very efficiently written bits of classes, methods, and so on,
-/// compared to using a [StringBuilder] for instance, where things have
+/// compared to using a [StringBuilder][java.lang.StringBuilder] for instance, where things have
 /// to be added one bit at a time.
 /// 
 /// @see org.krab.json.annotation.processor.JsonAnnotationProcessor

@@ -85,13 +85,13 @@ public class Token {
 	/// @param boolct boolean content
 	/// @param numct number content
 	public Token(Type tt, int l, int c,
-			String strct, Boolean boolct, Number numContent) {
+			String strct, Boolean boolct, Number numct) {
 		this.tokenType = tt;
 		this.tokenLine = l;
 		this.tokenColumn = c;
 		this.strContent = strct;
 		this.boolContent = boolct;
-		this.numContent = numContent;
+		this.numContent = numct;
 	}
 	
 	/// Create a token from its type and its coordinates; all contents
@@ -229,6 +229,14 @@ public class Token {
 			this.equals(tkn));
 	}
 	
+	/// Specialized version of equality when the other object is a token.
+	/// 
+	/// Token equality **ignores context** (line and column), and check
+	/// for the equality of the tokens' content, when it is not null
+	/// (and check if they have the same type, obviously).
+	/// 
+	/// @param tkn the other token to check against
+	/// @return true iff this and tkn are semantically the same
 	public boolean equals(Token tkn) {
 		boolean result = (this.tokenType == tkn.tokenType);
 		

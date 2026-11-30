@@ -47,6 +47,9 @@ final class NullValueMatcher implements ValueMatcher {
 	
 	/// Make a null value matcher from the given string input,
 	/// which should be equal to `"null"`.
+	/// 
+	/// @param input string to be parsed
+	/// @return the created instance
 	public static NullValueMatcher fromString(String input) {
 		if ("null".equals(input))
 			return new NullValueMatcher();

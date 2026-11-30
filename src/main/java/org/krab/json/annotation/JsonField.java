@@ -27,22 +27,23 @@ import java.lang.annotation.Target;
 /// This annotation is tied to a _record component_ (or _field_) and "registers"
 /// it to be taken into account by the annotation processor. The field is identified
 /// by a key that will be used during JSON (de)serialization. The type of the field is
-/// used to determine how to handle the input/output [JsonValue] associated with said
+/// used to determine how to handle the input/output [JsonValue][org.krab.json.JsonValue] associated with said
 /// key:
 ///  - integral types (`byte`, `short`, `int`, `long`), decimal types (`float`, `double`)
-///    and their boxed versions are turned into the corresponding `JsonXXX` type and are 
+///    and their boxed versions are turned into [JsonNumber][org.krab.json.JsonNumber] and are 
 ///    (de)serialized accordingly (by `XXX.parseXXX`, probably); this is also the case for
 ///    [BigInteger][java.math.BigInteger] and [BigDecimal][java.math.BigDecimal]
-///  - `String` is turned into [JsonString] and is input and output as is
+///  - `String` is turned into [JsonString][org.krab.json.JsonString] and is input and output as is
 ///  - a list, set or array of optional, list/set, arrays or jsonifiable type is turned into a
-///    [JsonArray], where values are (de)serialized using the method associated with the
+///    [JsonArray][org.krab.json.JsonArray], where values are (de)serialized using the method associated with the
 ///    inner type
 ///  - an optional of optional, list/set, arrays or jsonifiable type is turned into the
-///    [JsonValue] associated with the inner type; the optional aspect allows a key to
+///    [JsonValue][org.krab.json.JsonValue] associated with the inner type; the optional aspect allows a key to
 ///    not be present upon transformation from JSON (by default a declared field must be
 ///    provided, for obvious reasons)
-///  - a [Jsonifiable] object is turned into a [JsonValue], which is the one obtained by
-///    [Jsonifiable#toJson] or input in `fromJson` to obtain an instance of the field
+///  - a [Jsonifiable][org.krab.json.Jsonifiable] object is turned into a [JsonValue][org.krab.json.JsonValue],
+///    which is the one obtained by
+///    [Jsonifiable.toJson][org.krab.json.Jsonifiable#toJson] or input in `fromJson` to obtain an instance of the field
 /// 
 /// For enumerations, the annotation processor supports parsing/output of literals either
 /// by value (ordinal, a number) or by name (a string). The output is by value by default,

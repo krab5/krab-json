@@ -23,7 +23,7 @@
 /// from compact to pretty.
 /// 
 /// The [JsonParser] interface is given a basic but reasonably good implementation
-/// in [org.krab.json.impl.parsing], supporting both _streaming_ and _bulk_ resource
+/// in `org.krab.json.impl.parsing`, supporting both _streaming_ and _bulk_ resource
 /// access.
 package org.krab.json.io;
 

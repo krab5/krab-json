@@ -21,6 +21,8 @@
   <artifactId>krab-json</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <name>Krab's JSON library</name>
+  <url>https://github.com/krab5/krab-json/</url>
+  <description>Lightweight, reasonably robust library for handling JSON, with parsing, exporting, building capabilities and an annotation system for automatically generating JSON import/export methods.</description>
   <packaging>jar</packaging>
   
   <properties>
@@ -55,6 +57,7 @@
 		  </includes>
 	    </configuration>
 	  </plugin>
+	  
 	  <plugin>
 	    <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>

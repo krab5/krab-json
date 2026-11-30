@@ -62,7 +62,7 @@ public class MethodBuilder {
 	/// indented separately. The indent for each instruction is equal to the
 	/// base indent of the method + the given indent level.
 	/// 
-	/// @param indentlevel the extra level at which the lines will be indented
+	/// @param indentLevel the extra level at which the lines will be indented
 	/// @param instr instruction line(s) to be added
 	/// @return this builder
 	public MethodBuilder addInstruction(int indentLevel, String instr) {

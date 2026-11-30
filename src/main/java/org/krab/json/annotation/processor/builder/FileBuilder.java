@@ -134,7 +134,7 @@ public class FileBuilder {
 	/// Output the file to the given writer.
 	/// 
 	/// @param writer the writer to output the file to
-	/// @throws IOException possibly thrown by [Writer#append()]
+	/// @throws IOException possibly thrown by [Writer.append()][java.io.Writer#append]
 	public void output(Writer writer) throws IOException {
 		for (int i = 0; i < this.preamble.size(); i++) {
 			if (i == 0)

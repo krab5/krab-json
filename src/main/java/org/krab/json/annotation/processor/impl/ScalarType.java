@@ -57,7 +57,7 @@ public final class ScalarType extends FieldType {
 	/// be used by the user, who should use [#tryMaking] instead.
 	/// 
 	/// @param env the processing environment in which the field is being processed
-	/// @param type the Java type being processed
+	/// @param sourceType the Java type being processed
 	/// @param jsonType the JSON type most adapted for the source type
 	private ScalarType(ProcessingEnvironment env, TypeMirror sourceType, Class<? extends JsonValue> jsonType) {
 		super(env, sourceType);
@@ -89,7 +89,7 @@ public final class ScalarType extends FieldType {
 	/// {@inheritDoc}
 	/// 
 	/// The generated code coerces the source to the requested [JsonValue][org.krab.json.JsonValue] sub-type
-	/// and gets its value. Compatibility is checked by [Json.asValue][org.krab.json.Json#asValue].
+	/// and gets its value. Compatibility is checked by [Json.asValue][org.krab.json.Json#valueAs].
 	/// 
 	/// For boxed types an instance is created explicitly (with `new`). For big numbers, an `instanceof`
 	/// filtering is performed to see if the value is already a big number, and otherwise a new
@@ -218,7 +218,7 @@ public final class ScalarType extends FieldType {
 	
 	
 	/// Attempt creating an instance of this type from the given Java type.
-	/// Failure to do so results in an [Optional.empty][org.krab.json.Optional#empty]
+	/// Failure to do so results in an [Optional.empty][java.util.Optional#empty]
 	/// being returned; success returns the instantiated `ScalarType` wrapped in
 	/// an optional.
 	/// 

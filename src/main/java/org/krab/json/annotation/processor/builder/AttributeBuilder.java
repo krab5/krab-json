@@ -144,7 +144,7 @@ public class AttributeBuilder {
 	/// 
 	/// @param indent indent level to be applied to each line
 	/// @param writer the writer to output the attribute to
-	/// @throws IOException potentially thrown by [Writer#append()]
+	/// @throws IOException potentially thrown by [Writer.append][java.io.Writer#append]
 	public void output(int indent, Writer writer) throws IOException {
 		int localindent = indent;
 		

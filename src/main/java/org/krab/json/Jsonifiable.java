@@ -24,7 +24,7 @@ package org.krab.json;
 /// that allows creating an instance based on a JSON value.
 /// 
 /// It is a good practice to have `Jsonifiable` instances be annotated with the 
-/// [JsonRecord] or [JsonClass] annotations.
+/// [JsonRecord][org.krab.json.annotation.JsonRecord] or [JsonClass][org.krab.json.annotation.JsonClass] annotations.
 /// 
 /// @author krab5
 /// @version 1.0

@@ -28,8 +28,8 @@ import org.krab.json.JsonValue;
 
 /// This class defines a JSON path, for querying JSON values.
 /// 
-/// For a detailed explanation on how JSON paths work see the description
-/// of the [package][org.krab.json.path].
+/// For a detailed explanation on how JSON paths work see this package's
+/// documentation.
 /// 
 /// @author krab5
 /// @version 1.0
@@ -134,7 +134,7 @@ public class JsonPath {
 	}
 	
 	/// Applies a path on a single value. This is a convenient wrapper
-	/// for [#filter<Collection)], and it works essentially the same way.
+	/// for [#filter(Collection)], and it works essentially the same way.
 	/// 
 	/// @param value value to be "filtered" or queried
 	/// @return a collection of values matching the path for the given value
@@ -196,8 +196,8 @@ public class JsonPath {
 		return makePath(List.of(fragments));
 	}
 	
-	/// Create a path from a string, following the syntax described in the
-	/// [package's documentation][org.krab.json.path].
+	/// Create a path from a string, following the syntax described in this
+	/// package's documentation.
 	/// 
 	/// The function essentially splits the input around (unescaped) `/`,
 	/// then parses each fragment separately.

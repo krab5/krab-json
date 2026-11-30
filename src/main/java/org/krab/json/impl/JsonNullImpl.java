@@ -26,16 +26,23 @@ import org.krab.json.util.JsonVisitor;
 /// @author krab5
 /// @version 1.0
 class JsonNullImpl implements JsonNull {
+	
+	/// Default constructor.
+	public JsonNullImpl() {}
+	
+	/// {@inheritDoc}
 	@Override
 	public <P> void accept(JsonVisitor<P> visitor, P param) throws Throwable {
 		visitor.visitNull(param);
 	}
-	
+
+	/// {@inheritDoc}
 	@Override
 	public boolean equals(Object other) {
 		return this == other || (other != null && other instanceof JsonNull);
 	}
 	
+	/// {@inheritDoc}
 	@Override
 	public String toString() {
 		return "null";

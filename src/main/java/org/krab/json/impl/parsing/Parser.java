@@ -51,6 +51,9 @@ public class Parser implements JsonParser {
 	/// 
 	/// @param <T> type contained in this result
 	private abstract static sealed class Result<T> permits Success, EndArray {
+		/// Default constructor.
+		public Result() {}
+		
 		/// Is this result a success.
 		/// 
 		/// @return true iff the result a success (i.e., the [Success] subclass)
@@ -79,7 +82,7 @@ public class Parser implements JsonParser {
 			return new Success<>(value);
 		}
 		
-		/// Create an [EndOfArray] end of array marker.
+		/// Create an [EndArray] end of array marker.
 		/// 
 		/// @param <T> type for the result
 		/// @return the end of array marker
@@ -121,7 +124,13 @@ public class Parser implements JsonParser {
 		}
 	}
 	
+	/// [Result] sub-class representing the end of an array.
+	/// 
+	/// @param <T> generic type of the result (unused)
 	private final static class EndArray<T> extends Result<T> {
+		/// Default constructor.
+		public EndArray() {}
+		
 		/// {@inheritDoc}
 		/// 
 		/// Returns false.
@@ -298,6 +307,7 @@ public class Parser implements JsonParser {
 	/// commas, colons, and so on).
 	/// 
 	/// @param tokenType the token type to check the next token against
+	/// @return the token that was consumed and checked
 	/// @throws IOException possibly thrown by the lexer when accessing the resource
 	/// @throws JsonParseException thrown if the types do not match
 	private Token checkTokenIs(Token.Type tokenType) throws IOException, JsonParseException {

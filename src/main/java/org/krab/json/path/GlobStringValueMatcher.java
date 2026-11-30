@@ -72,10 +72,13 @@ final class GlobStringValueMatcher extends StringValueMatcher {
 	/// last fragment is empty (indicated a terminating glob).
 	@Override
 	public boolean matches(String input) {
+		System.out.println("matching \"" + input + "\" with " + this.toString());
 		boolean result = true;
 		int id = 0, fragment = 0, nextid;
 
 		while (result && id < input.length() && fragment < this.fragments.size()) {
+			System.out.println("string=\"%s\", fragment=%s".formatted(
+					input.substring(id), this.fragments.get(fragment)));
 			nextid = input.indexOf(this.fragments.get(fragment), id);
 			
 			if (nextid < 0) {
@@ -86,8 +89,8 @@ final class GlobStringValueMatcher extends StringValueMatcher {
 			}
 		}
 		
-		result = result 
-			  && this.fragments.subList(fragment, this.fragments.size()).stream().allMatch(x -> x.isEmpty())
+		result = result
+			  && this.fragments.subList(fragment, this.fragments.size()).stream().allMatch(String::isEmpty)
 			  && (id >= input.length() || this.fragments.getLast().isEmpty());
 		
 		return result;
@@ -123,7 +126,7 @@ final class GlobStringValueMatcher extends StringValueMatcher {
 			}
 		}
 		
-		if (checkpoint < input.length())
+		if (checkpoint <= input.length())
 			fragments.add(input.substring(checkpoint));
 		
 		return new GlobStringValueMatcher(

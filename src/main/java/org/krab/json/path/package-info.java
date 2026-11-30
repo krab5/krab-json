@@ -1,4 +1,4 @@
-/* <module> - <description>
+/* krab-json - Krab's lightweight JSON library
  * Copyright (C) 2026  Krab
  *
  * This program is free software: you can redistribute it and/or modify
@@ -39,7 +39,7 @@
 /// fragments and value fragments.
 /// 
 /// Object fragments consist in a string matcher, that captures the values
-/// tied to a set of possible keys (if such values existà, either using a 
+/// tied to a set of possible keys (if such values exist), either using a 
 /// _glob_ (string of characters containing asterisks matching any sequence)
 /// or a _regular expression_, or a joker, matching any key.
 /// 

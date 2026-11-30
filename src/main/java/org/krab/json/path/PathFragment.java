@@ -22,7 +22,7 @@ import java.util.Collection;
 import org.krab.json.JsonValue;
 
 /// Specifies what a _path fragment_ is. As per the specification sketched
-/// in the [package's description][org.krab.json.path], a path fragment is
+/// in the package's description, a path fragment is
 /// either an _array_, an _object_ or a _value_ path fragment. Which fragment
 /// is a string is determined using the first character rule: `=` starts
 /// value fragments, `[` starts array fragments, anything else is thus an

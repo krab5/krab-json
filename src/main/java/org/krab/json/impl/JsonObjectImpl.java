@@ -79,7 +79,7 @@ class JsonObjectImpl implements JsonObject {
 	/// {@inheritDoc}
 	/// 
 	/// The returned list is a copy of the object's actual key list, obtained
-	/// using [List.copyOf][lang.util.List#copyOf]. This is to avoid encapsulation
+	/// using [List.copyOf][java.util.List#copyOf]. This is to avoid encapsulation
 	/// violations.
 	@Override
 	public List<String> keyList() {
@@ -116,6 +116,12 @@ class JsonObjectImpl implements JsonObject {
 				this.equals(obj));
 	}
 	
+	/// Equality specialization for when the other object is a JSON object.
+	/// This method is called by the more general [#equals] method, and assumes
+	/// that the object is not null.
+	/// 
+	/// @param other the other JSON object
+	/// @return true iff this and the object are semantically equivalent.
 	public boolean equals(JsonObject other) {
 		boolean result = true;
 		

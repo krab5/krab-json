@@ -27,7 +27,9 @@ public class UnsupportedTypeException extends JsonAnnotationException {
 	/// Exception's serialization version number
 	private static final long serialVersionUID = -5096192024258865935L;
 
-	/// {@inheritDoc}
+	/// Build an exception from its message.
+	/// 
+	/// @param message the exception's human-readable message
 	public UnsupportedTypeException(String message) {
 		super(message);
 	}

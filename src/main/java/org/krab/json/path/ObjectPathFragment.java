@@ -44,7 +44,10 @@ final class ObjectPathFragment implements PathFragment {
 	private final StringValueMatcher keyMatcher;
 	
 	
-	/// Create an object path fragment from its string value matcher
+	/// Create an object path fragment from its string value matcher.
+	/// 
+	/// @param keyMatcher a string value matcher corresponding to the set of keys
+	///        matched by this fragment
 	public ObjectPathFragment(StringValueMatcher keyMatcher) {
 		this.keyMatcher = keyMatcher;
 	}

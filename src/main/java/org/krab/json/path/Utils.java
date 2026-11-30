@@ -20,7 +20,7 @@ package org.krab.json.path;
 /// Utility class used by various class in this package.
 /// 
 /// @author krab5
-/// @verison 1.0
+/// @version 1.0
 abstract class Utils {
 	/// Constructor (do not use).
 	private Utils() {}

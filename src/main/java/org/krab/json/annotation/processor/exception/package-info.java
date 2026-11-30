@@ -19,7 +19,7 @@
 /// This package contains the exceptions associated with the annotation
 /// processor.
 /// 
-/// @see org.krab.json.annotation.processor
+/// @see org.krab.json.annotation.processor.JsonAnnotationProcessor
 /// @author krab5
 /// @version 1.0
 package org.krab.json.annotation.processor.exception;
