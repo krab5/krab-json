@@ -59,15 +59,15 @@ such in the compiler plug-in:
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.16.0</version>
-		<configuration>
-		  ...
-		  <annotationProcessorPaths>
-		    <path>
-		      <groupId>org.krab</groupId>
-		      <artifactId>krab-json</artifactId>
-		      <version>0.0.1-SNAPSHOT</version>
-		    </path>
-	      </annotationProcessorPaths>
+        <configuration>
+          ...
+          <annotationProcessorPaths>
+            <path>
+              <groupId>org.krab</groupId>
+              <artifactId>krab-json</artifactId>
+              <version>0.0.1-SNAPSHOT</version>
+            </path>
+          </annotationProcessorPaths>
         </configuration>
       </plugin>
       ...
@@ -164,7 +164,7 @@ This corresponds to the following JSON string:
      "skey2" : true
   },
   "key3" : 742,
-  "key4", [1, "2", 3.0]
+  "key4" : [1, "2", 3.0]
 }
 ```
 
@@ -277,7 +277,7 @@ Similarly, stars in globs may be escaped to match the actual character (`"abc\*d
 matches `"abc*def"`).
 
 Here is an example JSON:
-```
+```json
 { "abc" : "def",
   "aec" : {
   	  "def" : 12,
