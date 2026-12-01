@@ -82,7 +82,7 @@ public interface JsonFactory {
 	/// when parsing JSON; this type also encodes that.
 	/// 
 	/// @return the JSON null value
-	JsonValue makeNull();
+	JsonNull makeNull();
 	
 	
 	/// Create an empty JSON object (`{}` in JSON). The resulting [JsonObject] instance

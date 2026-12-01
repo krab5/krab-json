@@ -76,7 +76,7 @@ public class JsonFactoryImpl implements JsonFactory {
 	
 	/// {@inheritDoc}
 	@Override
-	public JsonValue makeNull() {
+	public JsonNull makeNull() {
 		return new JsonNullImpl();
 	}
 
