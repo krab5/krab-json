@@ -1,15 +1,43 @@
+/* krab-json - Krab's lightweight JSON library
+ * Copyright (C) 2026 krab5
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
 package org.krab.json.impl.parsing;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
+import java.util.ArrayList;
+import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.krab.json.exception.JsonParseException;
 
-public class LexerTest {
+/// Generic test case for testing a _lexer_ (i.e. any implementation of
+/// [org.krab.json.impl.parsing.Lexer]. Lexer implementations should
+/// be tested by subclassing this class.
+/// 
+/// The generic part comes from the [#makeLexer(Reader)] method, that
+/// is to be implemented with providing the actual lexer implementation.
+/// 
+/// @author krab5
+/// @version 1.0
+public abstract class LexerTest {
 	
 	static Reader stringToReader(String input) {
 		return new StringReader(input);
@@ -33,6 +61,18 @@ public class LexerTest {
 	
 	static Token tkn(double val) {
 		return new Token(0, 0, Double.valueOf(val));
+	}
+	
+	static TokenList allTokens(Lexer lx) throws IOException, JsonParseException {
+		List<Token> tkns = new ArrayList<>();
+		Token tkn;
+		
+		do {
+			tkn = lx.nextToken();
+			tkns.add(tkn);
+		} while (!tkn.isEnd());
+		
+		return new TokenList(tkns);
 	}
 	
 	static void assertSameTokens(TokenList expected, TokenList actual) {
@@ -70,145 +110,136 @@ public class LexerTest {
 				, expected.getSize(), actual.getSize(), expected.toString(), actual.toString()));
 	}
 	
+	abstract Lexer makeLexer(Reader input);
+	
 	@Test
 	public void sanityCheck() throws IOException {
 		Reader rdr = stringToReader("abcdefghi");
 		@SuppressWarnings("unused")
-		BulkLexer lx = new BulkLexer(rdr);
+		Lexer lx = this.makeLexer(rdr);
 		rdr.close();
 	}
 	
 	@Test
 	public void testLexingString() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("\"abc\"");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn("abc"), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingStringSpaces() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("\"  a  bc  \"");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn("  a  bc  "), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingStringEscape1() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("\"abc\\\"def\"");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn("abc\"def"), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingStringEscape2() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("\"abc\\n\\t\\\\\"");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn("abc\n\t\\"), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingStringUnicode() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("\"abc\\u0245\"");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn("abc\u0245"), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingInteger() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("123");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+
 		assertSameTokens(
 				new TokenList(tkn(123), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingDecimal() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("5.647");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn(5.647), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingBoolean1() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("true");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn(true), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingBoolean2() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("false");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn(false), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 
 	@Test
 	public void testLexingBase1() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("{\"abc\":\"def\"}");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn(Token.Type.OPEN_CURLY), tkn("abc"), tkn(Token.Type.COLON),
 						tkn("def"), tkn(Token.Type.CLOSE_CURLY), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
 	@Test
 	public void testLexingBase1ButWithSpaces() throws IOException, JsonParseException {
 		Reader rdr = stringToReader("  {    \"abc\"   :     \"def    \"     }    ");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(tkn(Token.Type.OPEN_CURLY), tkn("abc"), tkn(Token.Type.COLON),
 						tkn("def    "), tkn(Token.Type.CLOSE_CURLY), tkn(Token.Type.END)),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
@@ -221,9 +252,8 @@ public class LexerTest {
 				    "jkl" : 12 },
 				  "mno" : false }
 				""");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(
 						tkn(Token.Type.OPEN_CURLY), tkn("abc"), tkn(Token.Type.COLON),
@@ -235,7 +265,7 @@ public class LexerTest {
 						tkn(Token.Type.COMMA), tkn("mno"), tkn(Token.Type.COLON), tkn(false),
 						tkn(Token.Type.CLOSE_CURLY), tkn(Token.Type.END)
 					),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	
@@ -244,9 +274,8 @@ public class LexerTest {
 		Reader rdr = stringToReader("""
 				[{"abc":"def","ghi":4},16,{"1":1}]
 				""");
-		BulkLexer lx = new BulkLexer(rdr);
-		lx.doLexing();
-		assertTrue(lx.isDone());
+		Lexer lx = this.makeLexer(rdr);
+		
 		assertSameTokens(
 				new TokenList(
 						tkn(Token.Type.OPEN_BRACKET), tkn(Token.Type.OPEN_CURLY), tkn("abc"),
@@ -256,7 +285,7 @@ public class LexerTest {
 						tkn(Token.Type.COLON), tkn(1), tkn(Token.Type.CLOSE_CURLY), tkn(Token.Type.CLOSE_BRACKET),
 						tkn(Token.Type.END)
 					),
-				new TokenList(lx.getResult())
+				allTokens(lx)
 			);
 	}
 	

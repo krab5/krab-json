@@ -1,23 +1,44 @@
+/* krab-json - Krab's lightweight JSON library
+ * Copyright (C) 2026 krab5
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
 package org.krab.json.path;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.krab.json.*;
 import org.krab.json.util.JsonObjectBuilder;
 
+/// Test case for testing JSON paths expressed directly as sequences of fragments.
+/// 
+/// @author krab5
+/// @version 1.0
 public class JsonPathTest {
 	private static void containsAll(Collection<? extends JsonValue> result, JsonValue... content) {
-		assertEquals("number of results is not right", content.length, result.size());
+		assertEquals(content.length, result.size(), "number of results is not right");
 		for (JsonValue ct : content) {
-			assertTrue(String.format(
-					"%s (%s) is not contained in the result", ct.toString(), ct.getClass().getSimpleName()),
-					result.stream().anyMatch(x -> x.equals(ct))
+			assertTrue(result.stream().anyMatch(x -> x.equals(ct)),
+				String.format(
+					"%s (%s) is not contained in the result", ct.toString(), ct.getClass().getSimpleName())
 				);
 		}
 	}
@@ -25,7 +46,7 @@ public class JsonPathTest {
 	JsonObject object;
 	JsonFactory factory = JsonFactory.DEFAULT_FACTORY;
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		// { "abc" : {
 		//		"def" : 123,

@@ -1,17 +1,38 @@
+/* krab-json - Krab's lightweight JSON library
+ * Copyright (C) 2026 krab5
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
 package org.krab.json.impl.parsing;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 import java.io.StringReader;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.krab.json.*;
 import org.krab.json.exception.JsonParseException;
 import org.krab.json.impl.JsonFactoryImpl;
 import org.krab.json.util.JsonArrayBuilder;
 import org.krab.json.util.JsonObjectBuilder;
 
+/// Test parsers. Assertions are based on semantic equality.
+/// 
+/// @author krab5
+/// @version 1.0
 public class ParserTest {
 	private static JsonFactory factory = new JsonFactoryImpl();
 	
