@@ -81,7 +81,7 @@ public final class JsonifiableType extends FieldType {
 	public void addToJsonInstructions(MethodBuilder builder, int level, String factory, String source,
 			Function<String,String> setter) {
 		builder.addInstruction(level,
-				setter.apply(String.format("%s.toJson()", source)) + ";");
+				setter.apply(String.format("%s.toJson(%s)", source, factory)) + ";");
 	}
 	
 	/// Attempt creating an instance of this class from the given Java type.

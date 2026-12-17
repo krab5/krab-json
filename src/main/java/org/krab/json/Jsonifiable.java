@@ -27,7 +27,7 @@ package org.krab.json;
 /// [JsonRecord][org.krab.json.annotation.JsonRecord] or [JsonClass][org.krab.json.annotation.JsonClass] annotations.
 /// 
 /// @author krab5
-/// @version 1.0
+/// @version 1.1
 public interface Jsonifiable {
 	/// Transforms this object into a JSON representation. The result of the transformation
 	/// is most likely to be a [JsonObject], but to cover all grounds, a more generic
@@ -37,6 +37,7 @@ public interface Jsonifiable {
 	/// result be calculated when the method is called, and a different object be
 	/// returned for each call (no memoization).
 	/// 
+	/// @param factory the JSON factory to use for creating JSON values
 	/// @return JSON representation of this object, as a [JsonValue]
-	JsonValue toJson();
+	JsonValue toJson(JsonFactory factory);
 }
