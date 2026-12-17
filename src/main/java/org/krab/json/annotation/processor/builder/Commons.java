@@ -103,8 +103,8 @@ public abstract class Commons {
 			current += w;
 		}
 		
-		if (!current.isEmpty())
-			result.add(current);
+		//if (!current.isEmpty())
+		result.add(current);
 		
 		return result;
 	}
