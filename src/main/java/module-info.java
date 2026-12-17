@@ -400,6 +400,7 @@ module org.krab.json {
 	exports org.krab.json.exception;
 	exports org.krab.json.io;
 	exports org.krab.json.util;
+	exports org.krab.json.reflect;
 	
 	provides javax.annotation.processing.Processor with org.krab.json.annotation.processor.JsonAnnotationProcessor;
 }
