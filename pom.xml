@@ -19,7 +19,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.krab</groupId>
   <artifactId>krab-json</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <name>Krab's JSON library</name>
   <url>https://github.com/krab5/krab-json/</url>
   <description>Lightweight, reasonably robust library for handling JSON, with parsing, exporting, building capabilities and an annotation system for automatically generating JSON import/export methods.</description>
@@ -84,6 +84,13 @@
 		  <configuration>
 		    <source>25</source>
 		    <target>25</target>
+		    <annotationProcessorPaths>
+		      <path>
+		        <groupId>${project.groupId}</groupId>
+		        <artifactId>${project.artifactId}</artifactId>
+		        <version>${project.version}</version>
+		      </path>
+		    </annotationProcessorPaths>
 		  </configuration>
         </plugin>
       </plugins>
