@@ -65,7 +65,7 @@ class JsonNumberImpl implements JsonNumber {
 
 	/// {@inheritDoc}
 	/// 
-	/// The value is turned into string using [Double#toString].
+	/// The value is turned into string using the canonical [Number#toString].
 	@Override
 	public String toString() {
 		return this.value.toString();
