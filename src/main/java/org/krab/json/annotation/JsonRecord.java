@@ -55,7 +55,7 @@ import java.lang.annotation.Target;
 /// @author krab5
 /// @version 1.0
 @Documented
-@Retention(RetentionPolicy.CLASS)
+@Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 public @interface JsonRecord {
 

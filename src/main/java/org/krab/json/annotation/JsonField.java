@@ -62,7 +62,7 @@ import java.lang.annotation.Target;
 /// @author krab5
 /// @version 1.0
 @Documented
-@Retention(RetentionPolicy.CLASS)
+@Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.RECORD_COMPONENT)
 public @interface JsonField {
 	/// Mode for handling enumeration fields.

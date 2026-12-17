@@ -31,14 +31,14 @@ import java.lang.annotation.Target;
 /// No automation is provided for this annotation, except basic static checking
 /// that the class is compatible with the architecture, i.e. that:
 ///  1. it implements the [Jsonifiable][org.krab.json.Jsonifiable] interface (and thus 
-///     implements [Jsonifiable.toJson()][org.krab.json.Jsonifiable#toJson()]
+///     implements [Jsonifiable.toJson()][org.krab.json.Jsonifiable#toJson]
 ///  2. it provides a public, static `fromJson` method that takes as input a 
 ///     [JsonValue][org.krab.json.JsonValue] and outputs an instance of the class
 /// 
 /// @author krab
 /// @version 1.0
 @Documented
-@Retention(RetentionPolicy.CLASS)
+@Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 public @interface JsonClass {
 
