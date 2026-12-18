@@ -159,6 +159,15 @@ public abstract sealed class JsonNode permits ArrayJsonNode, BooleanJsonNode, En
 		return Json.valueAs(this.value, klass);
 	}
 	
+	/// Get the key list of the node if it represents a JSON object. Throws and exception
+	/// otherwise
+	/// 
+	/// @return this (object) node's list of keys
+	/// @throws JsonSchemaException thrown if the underlying value is not a JSON object
+	public List<String> keyList() throws JsonSchemaException {
+		throw new JsonSchemaException("this node is not an object");
+	}
+	
 	/// Get the node which value corresponds to the given key, if the underlying
 	/// JSON value is a JSON object. Throws an exception otherwise.
 	/// 
@@ -166,7 +175,16 @@ public abstract sealed class JsonNode permits ArrayJsonNode, BooleanJsonNode, En
 	/// @return the node which value is associated with the key in the underlying object
 	/// @throws JsonSchemaException thrown if the underlying value is not a JSON object
 	public JsonNode get(String key) throws JsonSchemaException {
-		throw new JsonSchemaException("this element is not an object");
+		throw new JsonSchemaException("this node is not an object");
+	}
+	
+	/// Get the size of the node's collection if the underlying value is a JSON array.
+	/// Throws an exception otherwise.
+	/// 
+	/// @return the node's underlying array/collection size
+	/// @throws JsonSchemaException thrown if the underlying value is not a JSON array
+	public int getSize() throws JsonSchemaException {
+		throw new JsonSchemaException("this nod is not an array");
 	}
 	
 	/// Get the node which index corresponds to the given integer, if the
@@ -176,7 +194,7 @@ public abstract sealed class JsonNode permits ArrayJsonNode, BooleanJsonNode, En
 	/// @return the node which value is associated with the index in the underlying array
 	/// @throws JsonSchemaException thrown if the underlying value is not a JSON array
 	public JsonNode get(int i) throws JsonSchemaException {
-		throw new JsonSchemaException("this element is not an array");
+		throw new JsonSchemaException("this node is not an array");
 	}
 	
 	/// Test if the node's content is "present". If the node is an optional, this
@@ -246,5 +264,16 @@ public abstract sealed class JsonNode permits ArrayJsonNode, BooleanJsonNode, En
 						"cannot map an enum to a JSON value that is neither a String nor a Number");
 		}
 		throw new IllegalArgumentException("input support is not supported by the reflection API");
+	}
+	
+	/// Create a node from a [Jsonifiable][org.krab.json.Jsonifiable] object and a factory.
+	/// The result of calling [toJson][org.krab.json.Jsonifiable#toJson(JsonFactory)] with the
+	/// provided factory is used as the value (and the object is used as the support).
+	/// 
+	/// @param jsonifiable object making up the node
+	/// @param factory JSON factory to be used for making the associated value of the node
+	/// @return the newly created node
+	public static JsonNode create(Jsonifiable jsonifiable, JsonFactory factory) {
+		return create(jsonifiable, jsonifiable.toJson(factory));
 	}
 }

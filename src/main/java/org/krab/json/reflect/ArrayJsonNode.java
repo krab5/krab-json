@@ -39,6 +39,12 @@ final class ArrayJsonNode extends JsonNode {
 	}
 	
 	/// {@inheritDoc}
+	@Override
+	public int getSize() throws JsonSchemaException {
+		return this.getValue(JsonArray.class).getSize();
+	}
+	
+	/// {@inheritDoc}
 	/// 
 	/// This method checks on-the-fly if the support object is a
 	/// list or an array, and if the given index is in bounds.

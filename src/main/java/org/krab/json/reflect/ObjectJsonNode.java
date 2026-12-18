@@ -74,6 +74,12 @@ final class ObjectJsonNode extends JsonNode {
 	}
 	
 	/// {@inheritDoc}
+	@Override
+	public List<String> keyList() throws JsonSchemaException {
+		return this.getValue(JsonObject.class).keyList();
+	}
+	
+	/// {@inheritDoc}
 	/// 
 	/// If the key exists, the node being returned corresponds to the one tying
 	/// the value of the field with that of the key in the JSON object.
