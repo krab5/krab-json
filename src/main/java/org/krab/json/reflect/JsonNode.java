@@ -126,6 +126,7 @@ public abstract sealed class JsonNode permits ArrayJsonNode, BooleanJsonNode, En
 	/// the condition that such cast is possible). This method is a simple yet convenient wrapper, aimed
 	/// at chaining `get` methods and finishing with a casting `getSupport`.
 	/// 
+	/// @param <T> type to cast the support to
 	/// @param klass the class to which the support shall be converted
 	/// @return the underlying object, cast to the provided class
 	@SuppressWarnings("unchecked")
@@ -149,6 +150,7 @@ public abstract sealed class JsonNode permits ArrayJsonNode, BooleanJsonNode, En
 	/// is the "safe" version, that throws [JsonSchemaException][org.krab.json.exception.JsonSchemaException]
 	/// if the type is incompatible.
 	/// 
+	/// @param <T> type to cast the value to
 	/// @param klass the expected class of the underlying JSON value
 	/// @return the node's underlying JSON value, cast as the given type
 	/// @throws JsonSchemaException thrown if the underlying JSON value cannot be cast to the given type
