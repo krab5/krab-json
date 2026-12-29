@@ -33,7 +33,7 @@ import org.krab.json.util.JsonVisitor;
 /// 
 /// @author krab5
 /// @version 1.0
-class JsonArrayImpl implements JsonArray {
+class JsonArrayImpl extends JsonValueImpl implements JsonArray {
 	/// Array's content
 	private List<JsonValue> content = new ArrayList<>();
 	

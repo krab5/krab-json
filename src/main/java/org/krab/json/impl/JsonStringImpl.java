@@ -26,7 +26,7 @@ import org.krab.json.util.JsonVisitor;
 /// 
 /// @author krab5
 /// @version 1.0
-class JsonStringImpl implements JsonString {
+class JsonStringImpl extends JsonValueImpl implements JsonString {
 	/// The internal value, a Java string
 	private String value;
 	

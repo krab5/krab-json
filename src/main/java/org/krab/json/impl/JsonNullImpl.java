@@ -35,6 +35,12 @@ class JsonNullImpl implements JsonNull {
 	public <P> void accept(JsonVisitor<P> visitor, P param) throws Throwable {
 		visitor.visitNull(param);
 	}
+	
+	/// {@inheritDoc}
+	@Override
+	public boolean isNull() {
+		return true;
+	}
 
 	/// {@inheritDoc}
 	@Override

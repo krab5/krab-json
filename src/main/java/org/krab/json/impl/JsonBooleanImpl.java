@@ -25,7 +25,7 @@ import org.krab.json.util.JsonVisitor;
 /// 
 /// @author krab5
 /// @version 1.0
-class JsonBooleanImpl implements JsonBoolean {
+class JsonBooleanImpl extends JsonValueImpl implements JsonBoolean {
 	/// Boolean's value
 	private boolean value;
 	

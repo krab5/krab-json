@@ -34,7 +34,7 @@ import org.krab.json.util.JsonVisitor;
 /// 
 /// @author krab5
 /// @version 1.0
-class JsonObjectImpl implements JsonObject {
+class JsonObjectImpl extends JsonValueImpl implements JsonObject {
 	/// The content of the object as a map with string keys and [JsonValue][org.krab.json.JsonValue]
 	/// values
 	private Map<String, JsonValue> content = new HashMap<>();

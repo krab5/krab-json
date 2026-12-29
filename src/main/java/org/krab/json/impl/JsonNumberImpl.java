@@ -26,7 +26,7 @@ import org.krab.json.util.JsonVisitor;
 /// 
 /// @author krab5
 /// @version 1.0
-class JsonNumberImpl implements JsonNumber {
+class JsonNumberImpl extends JsonValueImpl implements JsonNumber {
 	/// Decimal's value
 	private Number value;
 	
