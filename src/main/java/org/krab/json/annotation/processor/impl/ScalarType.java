@@ -116,7 +116,7 @@ public final class ScalarType extends FieldType {
 		if (this.type.getKind() == TypeKind.DECLARED) {
 			if (this.isByte() || this.isShort() || this.isInt() || this.isLong()
 			 || this.isFloat() || this.isDouble())
-				wrapper = (s -> "new " + this.type.toString() + "(" + s + ")");
+				wrapper = (s -> this.type.toString() + ".valueOf(" + s + ")");
 			else if (this.isBigInt())
 				wrapper = (s -> s + " instanceof BigInteger ? (BigInteger) " + s + " : new BigInteger(" + s + ".integerValue())");
 			else if (this.isBigInt())
